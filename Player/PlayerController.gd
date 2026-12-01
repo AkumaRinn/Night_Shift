@@ -96,6 +96,16 @@ func item_dropped():
 	item_use.visible = false
 # --- Input handling ---
 func _unhandled_input(event):
+	# Looking at the TV: the mouse wheel changes the channel instead of cycling the inventory
+	if _looking_at_tv():
+		if event.is_action_pressed("inventory_next"):
+			obj.get_parent().next_channel()
+			get_viewport().set_input_as_handled()
+			return
+		elif event.is_action_pressed("inventory_prev"):
+			obj.get_parent().prev_channel()
+			get_viewport().set_input_as_handled()
+			return
 	# Inventory cycling
 	if event.is_action_pressed("inventory_next"):
 		if inv_index == -1:
@@ -205,6 +215,11 @@ func _process(_delta):
 				item_use.visible = true
 			if equipped_pump and Input.is_action_pressed("use_item"):
 				obj.fill_canister(self)
+	elif _looking_at_tv():
+		interact_hint.text = "Change the channel [E]"
+		interact_hint.visible = true
+		if Input.is_action_just_pressed("interact"):
+			obj.get_parent().interact(self)
 	
 	
 	# Use the pump
@@ -232,6 +247,13 @@ func _process(_delta):
 			gasStream.stop()
 		
 # END OF _process FUNCTION
+
+
+# True while the crosshair is on the TV screen and the player is close enough to use it
+func _looking_at_tv() -> bool:
+	if not is_instance_valid(obj) or not obj.is_in_group("tv_screen"):
+		return false
+	return camera.global_position.distance_to(obj.global_position) <= interact_distance + 1.5
 
 
 # --- Hotbar: shows only what the player is holding ---

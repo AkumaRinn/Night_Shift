@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bjow38xrtmaxc"]
 
 [ext_resource type="VideoStream" uid="uid://bhkmalanhcpd5" path="res://Level_n_props/TV/best-video.ogv" id="1_rroko"]
+[ext_resource type="Script" path="res://Level_n_props/TV/tv.gd" id="2_tv"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_rroko"]
 viewport_path = NodePath("SubViewport")
@@ -9,11 +10,22 @@ viewport_path = NodePath("SubViewport")
 resource_local_to_scene = true
 albedo_texture = SubResource("ViewportTexture_rroko")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_screen"]
+size = Vector3(1.0, 0.65, 0.12)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_ekv7t"]
 resource_local_to_scene = true
 size = Vector2(0.9, 0.55)
 
 [node name="TV" type="Node3D" unique_id=588489073]
+script = ExtResource("2_tv")
+
+[node name="ScreenBody" type="StaticBody3D" parent="." groups=["tv_screen"]]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScreenBody"]
+shape = SubResource("BoxShape3D_screen")
 
 [node name="TVScreen" type="MeshInstance3D" parent="." unique_id=2029010570]
 transform = Transform3D(-1, 0, 8.742278e-08, -8.742278e-08, -4.371139e-08, -1, 3.821371e-15, -1, 4.371139e-08, 0, 0, 0)
