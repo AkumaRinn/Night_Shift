@@ -74,14 +74,14 @@ func _ready():
 # Look and placement of the on-screen text (see UI/hud_style.gd)
 func _style_hud() -> void:
 	# Interaction prompt: centered just under the crosshair
-	HudStyle.style(interact_hint, 17)
+	HudStyle.style(interact_hint, 17, false, false)
 	HudStyle.place(interact_hint, 0.5, 0.5, 0, 34)
 	interact_hint.visible = false
 	HudStyle.fade_on_show(interact_hint)
 	# Drop / use prompts: flank the hotbar, vertically centered on it
-	HudStyle.style(item_drop, 15, true)
+	HudStyle.style(item_drop, 15, true, false)
 	HudStyle.place(item_drop, 0.5, 1.0, -56, -89, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_END)
-	HudStyle.style(item_use, 15, true)
+	HudStyle.style(item_use, 15, true, false)
 	HudStyle.place(item_use, 0.5, 1.0, 56, -89, Control.GROW_DIRECTION_END, Control.GROW_DIRECTION_END)
 	# Messages ("It is hungry...") float above the crosshair
 	HudStyle.style(hintLabel, 19)
