@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://fi337tanvn4a"]
+
+[ext_resource type="PackedScene" uid="uid://d4iwwldvisfqr" path="res://Level_n_props/HiddenRoom/HiddenRoom.fbx" id="1_cli17"]
+
+[node name="HiddenRoom" unique_id=1472647963 instance=ExtResource("1_cli17")]
+
+[node name="Door Frame_002" parent="." index="22" unique_id=953740040]
+visible = false
+
+[node name="Door Jamb_002" parent="." index="23" unique_id=352550894]
+visible = false
+
+[node name="Door Panel_002" parent="." index="24" unique_id=2125172481]
+transform = Transform3D(-100, 1.5099582e-05, -2.1316282e-12, -7.1054274e-13, 5.9604645e-06, 100, 1.5099582e-05, 100, -1.1920929e-05, 3.6170852, 0, 2.5870001)
+visible = false
+
+[node name="Door_Handle_002" parent="." index="25" unique_id=1777305307]
+visible = false

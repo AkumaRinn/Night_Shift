@@ -23,7 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://h2gprw8w3f4" path="res://Level_n_props/textures/concrete_floor_damaged_01_diff_1k.png" id="21_eg13t"]
 [ext_resource type="Texture2D" uid="uid://bha0mhjiv8521" path="res://Level_n_props/textures/concrete_floor_damaged_01_nor_gl_1k.png" id="22_geuvn"]
 [ext_resource type="Texture2D" uid="uid://w7dkgulhrnu3" path="res://Level_n_props/textures/concrete_floor_damaged_01_rough_1k.png" id="23_yarvo"]
-[ext_resource type="PackedScene" uid="uid://d4iwwldvisfqr" path="res://Level_n_props/HiddenRoom/HiddenRoom.fbx" id="24_geuvn"]
 [ext_resource type="Script" uid="uid://cw1r4c1d7beyv" path="res://addons/portals/scripts/portal_3d.gd" id="25_ud3na"]
 [ext_resource type="Material" uid="uid://dcfkcyddxkglf" path="res://addons/portals/materials/editor-preview-portal-material.tres" id="26_ubg0j"]
 [ext_resource type="Script" uid="uid://bxcel82b180o3" path="res://addons/portals/scripts/portal_boxmesh.gd" id="27_5wgt5"]
@@ -31,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://bjow38xrtmaxc" path="res://Level_n_props/TV/Tv.tscn" id="29_5wgt5"]
 [ext_resource type="PackedScene" uid="uid://ka2tg2dwkchq" path="res://Level_n_props/Generator/generator.tscn" id="30_iumk0"]
 [ext_resource type="PackedScene" uid="uid://cuam8cliiibgw" path="res://Interact_obj/Canister/GasCanister.tscn" id="31_7itvb"]
+[ext_resource type="PackedScene" uid="uid://fi337tanvn4a" path="res://hidden_room.tscn" id="31_x3wla"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hykmj"]
 sky_top_color = Color(0.21753925, 0.21753505, 0.19927138, 1)
@@ -653,11 +653,12 @@ curve = SubResource("Curve3D_jkr46")
 [node name="SpacialAudioPlayer3D" parent="." unique_id=84900052 instance=ExtResource("15_jkr46")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48412704, 1.2563454, -18.381258)
 stream = ExtResource("16_hj6re")
-volume_db = -10.0
-max_db = 2.0
+volume_db = -20.0
+max_db = -10.0
 autoplay = true
 parameters/looping = true
-max_raycast_distance = 3.0
+max_raycast_distance = 1.0
+wall_lowpass_cutoff_amount = 400
 
 [node name="SalteNavRegion" type="NavigationRegion3D" parent="." unique_id=465245798]
 navigation_mesh = SubResource("NavigationMesh_jkr46")
@@ -774,16 +775,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.093201, 0.07450172, -27.923
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.133465, 0.16761881, -22.766605)
 player = NodePath("../player")
 
-[node name="HiddenRoom" parent="." unique_id=290519858 instance=ExtResource("24_geuvn")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -159.56335, 0.019291162, -14.122576)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="HiddenRoom" unique_id=166307931]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1876798, 0)
-
 [node name="Location1" type="Node3D" parent="." unique_id=1339552934 node_paths=PackedStringArray("exit_portal") groups=["portals"]]
 process_priority = 100
 process_physics_priority = 100
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.258576, 1.3983293, -27.397568)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.28537, 1.3983293, -27.397568)
 script = ExtResource("25_ud3na")
 _portal_mesh_path = NodePath("Portal3D_Mesh")
 _teleport_area_path = NodePath("TeleportArea")
@@ -819,7 +814,7 @@ shape = SubResource("BoxShape3D_tspw7")
 [node name="Location2" type="Node3D" parent="." unique_id=1957921300 node_paths=PackedStringArray("exit_portal") groups=["portals"]]
 process_priority = 100
 process_physics_priority = 100
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -157.33209, 1.3466041, -17.151405)
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -157.36856, 1.3466041, -17.587584)
 script = ExtResource("25_ud3na")
 _portal_mesh_path = NodePath("Portal3D2_Mesh")
 _teleport_area_path = NodePath("TeleportArea")
@@ -865,4 +860,10 @@ transform = Transform3D(-0.8784894, 0.2131635, -0.4275717, 0.032101303, 0.919261
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 47.896736, 2.4837775, -22.130344)
 
 [node name="GasCanister" parent="." unique_id=771553999 instance=ExtResource("31_7itvb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5657578, 0.5846036, -6.039833)
+transform = Transform3D(0.7901552, 0, -0.61290705, 0, 1.0000001, 0, 0.6129071, 0, 0.79015505, 0.3443861, 0.66209036, -13.614761)
+
+[node name="HiddenRoom2" parent="." unique_id=1472647963 instance=ExtResource("31_x3wla")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -159.83356, 0.08489333, -14.367174)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="HiddenRoom2" unique_id=166307931]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.59381104, 2.1220777, 1.3493805)

@@ -38,5 +38,4 @@ grow_horizontal = 2
 grow_vertical = 2
 stream = ExtResource("1_rroko")
 volume_db = -40.0
-autoplay = true
 loop = true

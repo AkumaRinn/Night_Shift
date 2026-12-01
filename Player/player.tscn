@@ -200,6 +200,7 @@ grow_vertical = 2
 script = ExtResource("3_00tjw")
 
 [node name="PhoneBG" type="TextureRect" parent="PlayerCanvas/PhoneUI" unique_id=827162271]
+visible = false
 custom_minimum_size = Vector2(320, 512)
 layout_mode = 1
 anchors_preset = 8
@@ -367,6 +368,7 @@ text = "Back
 "
 
 [node name="MainPage" type="Control" parent="PlayerCanvas/PhoneUI" unique_id=63496526]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -13,9 +13,10 @@ func _ready():
 	_load_settings_ui()
 	var settings_nodes = get_tree().get_nodes_in_group("settings")
 	if settings_nodes.size() > 0:
-		return settings_nodes[0]
+		#return settings_nodes[0]
+		pass
 	
-	return null
+	#return null
 
 func _unhandled_input(event):
 	if event.is_action_pressed("escape"):

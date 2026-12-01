@@ -25,14 +25,14 @@ var crouch_collider_y: float
 @onready var stamina_component = $Stamina
 
 # --- Phone Elements --- #
-@onready var phone = $PlayerCanvas/PhoneUI
+#@onready var phone = $PlayerCanvas/PhoneUI
 @onready var playerCanvas = $PlayerCanvas
-@onready var reportPage = $PlayerCanvas/PhoneUI/ReportPage
-@onready var logsPage = $PlayerCanvas/PhoneUI/LogsPage
-@onready var mainPage = $PlayerCanvas/PhoneUI/MainPage
-@onready var backFromReport = $PlayerCanvas/PhoneUI/ReportPage/BackReport
-@onready var anomaliesList = $PlayerCanvas/PhoneUI/ReportPage/AnomalyObjects/VBoxContainer
-@onready var anomalyDetails = $PlayerCanvas/PhoneUI/ReportPage/AnomalyDetails
+#@onready var reportPage = $PlayerCanvas/PhoneUI/ReportPage
+#@onready var logsPage = $PlayerCanvas/PhoneUI/LogsPage
+#@onready var mainPage = $PlayerCanvas/PhoneUI/MainPage
+#@onready var backFromReport = $PlayerCanvas/PhoneUI/ReportPage/BackReport
+#@onready var anomaliesList = $PlayerCanvas/PhoneUI/ReportPage/AnomalyObjects/VBoxContainer
+#@onready var anomalyDetails = $PlayerCanvas/PhoneUI/ReportPage/AnomalyDetails
 
 @onready var logsList = $PlayerCanvas/PhoneUI/LogsPage/ScrollContainer/LogsList
 var log_scene = preload("res://Player/LogEntry.tscn")
@@ -219,8 +219,7 @@ func handle_climbing(_delta):
 func open_phone():
 	playerState = PlayerState.PHONE
 	# Show phone visually
-	phone.visible = true
-	#create_tween().tween_property(phone, "position:y", -0.1, 0.2)
+	#phone.visible = true
 	# Disable player movement
 	can_move = false
 	# Switch mouse mode
@@ -231,45 +230,50 @@ func close_phone():
 	playerState = PlayerState.NORMAL
 	# this tween not visible, just resets the position cause i don't wnat to wait here
 	#create_tween().tween_property(phone, "position:y", 0.2, -0.1)
-	phone.visible = false
+	#phone.visible = false
 	can_move = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 # --- Phone Logic --- #
 func _on_report_tab_button_pressed():
-	mainPage.visible = false
-	reportPage.visible = true
+	#mainPage.visible = false
+	#reportPage.visible = true
+	pass
 
 func _on_back_report_pressed():
-	reportPage.visible = false
-	mainPage.visible = true
+	#reportPage.visible = false
+	#mainPage.visible = true
+	pass
 
 
 func _on_logs_back_button_pressed():
-	logsPage.visible = false
-	mainPage.visible = true
+	#logsPage.visible = false
+	#mainPage.visible = true
+	pass
 
 
 func _on_logs_tab_button_pressed():
-	mainPage.visible = false
-	logsPage.visible = true
+	#mainPage.visible = false
+	#logsPage.visible = true
+	pass
 	
 
 
 func _on_log_button_pressed():
 	#save the input and load them in the log page
-	var selectedAnomaly = get_selected_anomaly(anomaliesList)
-	var justificationInput = anomalyDetails.text
-	if selectedAnomaly == null:
-		return
+	#var selectedAnomaly = get_selected_anomaly(anomaliesList)
+	#var justificationInput = anomalyDetails.text
+	#if selectedAnomaly == null:
+	#	return
 	# Append data to the logged anomalies array that needs to be saved
 	# Update the log page
-	add_entry(selectedAnomaly, justificationInput)
+	#add_entry(selectedAnomaly, justificationInput)
 	# Clear the logging page
-	for button in anomaliesList.get_children():
-		if button is Button and button.button_pressed:
-			button.button_pressed = false
-	anomalyDetails.text = ""
+	#for button in anomaliesList.get_children():
+	#	if button is Button and button.button_pressed:
+	#		button.button_pressed = false
+	#anomalyDetails.text = ""
+	pass
 	
 
 
