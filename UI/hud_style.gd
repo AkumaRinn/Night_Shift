@@ -42,7 +42,9 @@ static func panel(h: float = 16.0, v: float = 7.0) -> StyleBoxFlat:
 static func style(c: Control, size: int = 18, dim: bool = false, boxed: bool = true) -> void:
 	var col := TEXT_DIM if dim else TEXT
 	var empty := StyleBoxEmpty.new()
-	var box: StyleBox = panel() if boxed else empty
+	var box: StyleBox = empty
+	if boxed:
+		box = panel()
 	if c is RichTextLabel:
 		var r := c as RichTextLabel
 		r.add_theme_font_override("normal_font", font())
