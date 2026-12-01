@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_steel"]
+albedo_color = Color(0.78, 0.8, 0.82, 1)
+metallic = 0.95
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="mat_body"]
+albedo_color = Color(0.14, 0.15, 0.16, 1)
+metallic = 0.4
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="mat_green"]
+albedo_color = Color(0.1, 0.4, 0.2, 1)
+metallic = 0.2
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat_rubber"]
+albedo_color = Color(0.045, 0.045, 0.05, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_trigger"]
+albedo_color = Color(0.72, 0.1, 0.08, 1)
+metallic = 0.3
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="mesh_spout"]
+material = SubResource("mat_steel")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.24
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_collar"]
+material = SubResource("mat_steel")
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.04
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_bellows"]
+material = SubResource("mat_rubber")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.06
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="mesh_body"]
+material = SubResource("mat_body")
+radius = 0.032
+height = 0.2
+radial_segments = 20
+rings = 6
+
+[sub_resource type="CylinderMesh" id="mesh_band"]
+material = SubResource("mat_green")
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.03
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="mesh_grip"]
+material = SubResource("mat_rubber")
+radius = 0.024
+height = 0.17
+radial_segments = 16
+rings = 6
+
+[sub_resource type="CylinderMesh" id="mesh_swivel"]
+material = SubResource("mat_steel")
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.05
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_hose"]
+material = SubResource("mat_rubber")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.2
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="mesh_trigger"]
+material = SubResource("mat_trigger")
+size = Vector3(0.11, 0.012, 0.028)
+
+[sub_resource type="BoxMesh" id="mesh_guard_bar"]
+material = SubResource("mat_body")
+size = Vector3(0.14, 0.008, 0.03)
+
+[sub_resource type="BoxMesh" id="mesh_guard_post"]
+material = SubResource("mat_body")
+size = Vector3(0.008, 0.07, 0.03)
+
+[node name="GasNozzle" type="Node3D"]
+
+[node name="Spout" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.4, 0, 0)
+mesh = SubResource("mesh_spout")
+
+[node name="SpoutCollar" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.275, 0, 0)
+mesh = SubResource("mesh_collar")
+
+[node name="Bellows" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.235, 0, 0)
+mesh = SubResource("mesh_bellows")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.12, 0, 0)
+mesh = SubResource("mesh_body")
+
+[node name="GreenBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.15, 0, 0)
+mesh = SubResource("mesh_band")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.97815, 0.20791, 0, -0.20791, 0.97815, 0, 0, 0, 1, 0.06, -0.095, 0)
+mesh = SubResource("mesh_grip")
+
+[node name="Swivel" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.01, 0, 0)
+mesh = SubResource("mesh_swivel")
+
+[node name="Hose" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5, -0.866, 0, 0.866, -0.5, 0, 0, 0, 1, -0.122, -0.05, 0)
+mesh = SubResource("mesh_hose")
+
+[node name="Trigger" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 0, 0, 1, 0.11, -0.058, 0)
+mesh = SubResource("mesh_trigger")
+
+[node name="GuardBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.11, 0)
+mesh = SubResource("mesh_guard_bar")
+
+[node name="GuardPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.075, 0)
+mesh = SubResource("mesh_guard_post")

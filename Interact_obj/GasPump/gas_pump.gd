@@ -26,6 +26,8 @@ func drop_pump(player):
 	self.is_equiped = false
 	player.equipped_pump = null
 	player.gas_particles.emitting = false
+	if player.gasStream:
+		player.gasStream.stop()
 	
 	
 	

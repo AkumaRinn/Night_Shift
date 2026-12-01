@@ -2,6 +2,8 @@
 extends Node
 
 # --- Node references ---
+const HudStyle = preload("res://UI/hud_style.gd")
+
 @onready var rand_gen = RandomNumberGenerator.new()
 @onready var camera = get_parent().get_node_or_null("Camera3D") 
 @onready var reach = camera.get_node_or_null("RayCast3D")
@@ -14,6 +16,7 @@ extends Node
 @onready var interact_hint = $"../PlayerCanvas/interactable_label"
 @onready var item_drop = canvas.get_node("drop_label")
 @onready var item_use = canvas.get_node("use_label")
+@onready var hotbar: Hotbar = canvas.get_node_or_null("Hotbar") as Hotbar
 
 @onready var player_mission_manager =$"../MissionManagerScene"
 @onready var player_mission
@@ -28,6 +31,7 @@ extends Node
 
 #Phone logs access point for save_load
 @onready var logsList = $"../PlayerCanvas/PhoneUI/LogsPage/ScrollContainer/LogsList"
+@onready var gasStream: GasStream = hand.get_node_or_null("nozzle") as GasStream
 
 
 # --- Inventory ---
@@ -53,12 +57,40 @@ func _ready():
 	portal2.player_camera = camera
 	var player_node = get_parent()
 	var player_controller = self
+	# Keep the gas jet from splashing on the player's own collision bodies
+	if gasStream:
+		for body in player_node.get_children():
+			if body is CollisionObject3D:
+				gasStream.ignore_bodies.append(body)
+		if player_node is CollisionObject3D:
+			gasStream.ignore_bodies.append(player_node)
+	_style_hud()
 	SaveLoadAutoload.register_player(player_node, player_controller, logsList)
 	await player_mission_manager.ready
 	player_mission = player_mission_manager.current_mission
 	if light:
 		light.visible = false
 	
+# Look and placement of the on-screen text (see UI/hud_style.gd)
+func _style_hud() -> void:
+	# Interaction prompt: centered just under the crosshair
+	HudStyle.style(interact_hint, 17)
+	HudStyle.place(interact_hint, 0.5, 0.5, 0, 34)
+	interact_hint.visible = false
+	HudStyle.fade_on_show(interact_hint)
+	# Drop / use prompts: flank the hotbar, vertically centered on it
+	HudStyle.style(item_drop, 15, true)
+	HudStyle.place(item_drop, 0.5, 1.0, -56, -89, Control.GROW_DIRECTION_BEGIN, Control.GROW_DIRECTION_END)
+	HudStyle.style(item_use, 15, true)
+	HudStyle.place(item_use, 0.5, 1.0, 56, -89, Control.GROW_DIRECTION_END, Control.GROW_DIRECTION_END)
+	# Messages ("It is hungry...") float above the crosshair
+	HudStyle.style(hintLabel, 19)
+	HudStyle.place(hintLabel, 0.5, 0.5, 0, -96, Control.GROW_DIRECTION_BOTH, Control.GROW_DIRECTION_BEGIN)
+	if hintLabel.text.is_empty():
+		hintLabel.visible = false
+	HudStyle.fade_on_show(hintLabel)
+
+
 func item_dropped():
 	item_drop.visible = false
 	item_use.visible = false
@@ -83,6 +115,7 @@ func _unhandled_input(event):
 # --- Pickup interaction ---
 func _process(_delta):
 	player_mission = player_mission_manager.current_mission
+	_update_hotbar()
 	#Apply grain effect
 	grain_eff.texture.noise.seed = rand_gen.randi()
 	
@@ -95,7 +128,8 @@ func _process(_delta):
 	else:
 		obj = null
 		interact_hint.text = ""
-		interact_hint.visible = false
+	# Each branch below turns the prompt back on only when it applies
+	interact_hint.visible = false
 	
 	drop_item()
 	
@@ -104,21 +138,21 @@ func _process(_delta):
 		var distance = camera.global_position.distance_to(obj.global_position)
 		var lantern_body = obj.get_parent()
 		if distance <= interact_distance:
-			interact_hint.text = "Flashlight [E]"
+			interact_hint.text = "Take the lantern [E]"
 			interact_hint.visible = true
 			if Input.is_action_just_pressed("interact"):
 				add_to_inventory(lantern_body)
 	elif obj and obj.is_in_group("door"):
 		var distance = camera.global_position.distance_to(obj.global_position)
 		if distance <= interact_distance:
-			interact_hint.text = "Door [E]"
+			interact_hint.text = "Push the door [E]"
 			interact_hint.visible = true
 			if Input.is_action_just_pressed("interact"):
 				obj.interact(self)
 	elif obj and obj.is_in_group("gas_pump"):
 		var distance = camera.global_position.distance_to(obj.global_position)
 		if distance <= interact_distance:
-			interact_hint.text = "Gas Pump [E]"
+			interact_hint.text = "Take the nozzle [E]"
 			interact_hint.visible = true
 			if Input.is_action_just_pressed("interact"):
 				item_drop.visible = true
@@ -128,24 +162,24 @@ func _process(_delta):
 		var punch_machine = obj.get_parent()
 		var distance = camera.global_position.distance_to(obj.global_position)
 		if distance <= interact_distance:
-			interact_hint.text = "Punch In/Out [E]"
+			interact_hint.text = "Mark the hour [E]"
 			interact_hint.visible = true
 			if Input.is_action_just_pressed("interact"):
 				punch_machine.interact(self)
 	elif obj and obj.is_in_group("trash_bag"):
 		var distance = camera.global_position.distance_to(obj.global_position)
 		if distance <= interact_distance:
-			interact_hint.text = "Trash Bag [E]"
+			interact_hint.text = "Lift the black bag [E]"
 			interact_hint.visible = true
 			if Input.is_action_just_pressed("interact"):
 				item_drop.visible = true
-				item_use.text = "Eat [Click]"
+				item_use.text = "Taste [Click]"
 				item_use.visible = true
 				obj.pick_up(self)
 	elif obj and obj.is_in_group("generator"):
 		var distance = camera.global_position.distance_to(obj.global_position)
 		if distance <= interact_distance:
-			interact_hint.text = "Generator [E]"
+			interact_hint.text = "The generator hums [E]"
 			interact_hint.visible = true
 			var generatorBody = obj.get_parent()
 			if Input.is_action_just_pressed("use_item") and gasCanister:
@@ -153,16 +187,16 @@ func _process(_delta):
 					generatorBody.fill_generator(self, gasCanister)
 				else:
 					hintLabel.visible = true
-					hintLabel.text = "The canister is empty."
+					hintLabel.text = "Nothing stirs inside."
 					hintTimer.start()
 			if Input.is_action_just_pressed("interact")  and not gasCanister:
 				hintLabel.visible = true
-				hintLabel.text = "You need a diesel canister"
+				hintLabel.text = "It is hungry. Bring it fuel."
 				hintTimer.start()
 	elif obj and obj.is_in_group("canister"):
 		var distance = camera.global_position.distance_to(obj.global_position)
 		if distance <= interact_distance:
-			interact_hint.text = "Canister [E]"
+			interact_hint.text = "Take the canister [E]"
 			interact_hint.visible = true
 			#var canisterBody = obj.get_parent() 
 			if Input.is_action_just_pressed("interact"):
@@ -176,8 +210,10 @@ func _process(_delta):
 	# Use the pump
 	if Input.is_action_pressed("use_item"):
 		if equipped_pump:
-			gas_particles.emitting = true
-			gas_particles.rotation = camera.rotation
+			#gas_particles.emitting = true
+			#gas_particles.rotation = camera.rotation
+			if gasStream:
+				gasStream.start()
 			if obj and obj.is_in_group("car"):
 				var car_node = obj.get_parent()
 				if not car_node.is_activated:
@@ -186,14 +222,34 @@ func _process(_delta):
 					car_node.interact(self)
 
 		if trashBag:
-			item_use.text = "Damn, you are nasty"
+			item_use.text = "Something is wrong with you."
 			
 	# Stop the pump
 	if Input.is_action_just_released("use_item"):
 		fill_progress.visible = false
 		gas_particles.emitting = false
+		if gasStream:
+			gasStream.stop()
 		
 # END OF _process FUNCTION
+
+
+# --- Hotbar: shows only what the player is holding ---
+func _current_item_id() -> String:
+	if equipped_pump:
+		return "pump"
+	if gasCanister:
+		return "canister"
+	if trashBag:
+		return "trash"
+	if equipped_item and equipped_item.is_in_group("lantern"):
+		return "flashlight"
+	return ""
+
+
+func _update_hotbar() -> void:
+	if hotbar:
+		hotbar.show_item(_current_item_id())
 
 
 # --- Inventory / flashlight functions ---

@@ -50,6 +50,9 @@ var signalTower = null
 @export var climb_speed := 3.0
 @onready var can_move: bool = true
 
+# True while the player is actually sprinting (the crosshair reads this)
+var is_sprinting: bool = false
+
 func _ready():
 	if collider and collider.shape is CapsuleShape3D:
 		var shape = collider.shape as CapsuleShape3D
@@ -58,7 +61,9 @@ func _ready():
 		crouch_collider_y = original_collider_y - (original_collider_height - crouch_collider_height)/2
 
 func _physics_process(delta):
-	
+	if not can_move or playerState != PlayerState.NORMAL:
+		is_sprinting = false
+
 	if can_move:
 		match playerState:
 			PlayerState.NORMAL:
@@ -127,12 +132,15 @@ func handle_normal_movement(delta):
 	# --- Sprint ---
 	var base_speed = SPEED
 	var can_sprint = not is_crouching and direction.length() > 0
+	var sprint_multiplier := 1.0
 	if stamina_component:
-		base_speed *= stamina_component.update(
+		sprint_multiplier = stamina_component.update(
 			delta,
 			Input.is_action_pressed("sprint") and can_sprint,
 			can_sprint
 		)
+		base_speed *= sprint_multiplier
+	is_sprinting = sprint_multiplier > 1.0
 
 	var final_speed = base_speed * speed_multiplier
 

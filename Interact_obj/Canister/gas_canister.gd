@@ -48,7 +48,7 @@ func fill_canister(player):
 			player.fill_progress.value = 0.0
 			canisterFilled = true
 	if canisterFilled:
-		player.hintLabel.text = "Canister Full"
+		player.hintLabel.text = "It sloshes. It is heavy now."
 		player.hintLabel.visible = true
 		player.hintTimer.start()
 		
