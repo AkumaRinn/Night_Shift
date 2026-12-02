@@ -30,6 +30,12 @@ func spawn_car():
 			car_path = paths[index]
 			return
 
+	# Do not drop a new car onto one that is still near the start of this path.
+	var start: Vector3 = car_path.to_global(car_path.curve.get_point_position(0))
+	for c in get_tree().get_nodes_in_group("traffic_car"):
+		if c is Node3D and (c as Node3D).global_position.distance_to(start) < 10.0:
+			return
+
 	# Create path follower
 	var path_follow := PathFollow3D.new()
 	car_path.add_child(path_follow)
